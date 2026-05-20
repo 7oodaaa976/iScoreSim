@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iScore Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <h1>لوحة إدارة البنوك والأقساط</h1>
+        <p>مناسبة لموظف غير تقني: إضافة، تعديل، حذف، بحث، فلترة، وتصدير Excel/CSV بضغطة زر.</p>
+      </div>
+      <button class="primary" id="addBtn">+ إضافة بند جديد</button>
+    </section>
+
+    <section class="stats">
+      <article><span>إجمالي الأقساط الشهرية</span><strong id="totalInstallments">0</strong></article>
+      <article><span>عدد البنوك</span><strong id="banksCount">0</strong></article>
+      <article><span>كل البنود</span><strong id="rowsCount">0</strong></article>
+      <article><span>بنود بدون قسط</span><strong id="noInstallmentsCount">0</strong></article>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="ابحث باسم البنك أو نوع التسهيل أو رقم الدعم..." />
+      <select id="sourceFilter">
+        <option value="all">كل المصادر</option>
+        <option value="تسهيل قائم">تسهيلات قائمة</option>
+        <option value="استعلام">استعلامات</option>
+      </select>
+      <select id="installmentFilter">
+        <option value="all">كل الأقساط</option>
+        <option value="has">فيه قسط</option>
+        <option value="none">بدون قسط</option>
+      </select>
+      <button id="exportCsvBtn">تصدير CSV</button>
+      <button id="resetBtn" class="danger">استرجاع الأصل</button>
+    </section>
+
+    <section class="legend">
+      <span><i class="dot green"></i> فيه قسط واضح</span>
+      <span><i class="dot red"></i> لا يوجد قسط واضح</span>
+      <span><i class="dot blue"></i> تسهيل قائم</span>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>م</th>
+            <th>المصدر</th>
+            <th>اسم البنك</th>
+            <th>رقم الدعم</th>
+            <th>العملية</th>
+            <th>نوع التسهيل</th>
+            <th>المبلغ / الحد</th>
+            <th>القسط الشهري</th>
+            <th>عدد الأقساط</th>
+            <th>التاريخ</th>
+            <th>الحالة</th>
+            <th>ملاحظات</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <form class="modal-box" id="recordForm">
+      <h2 id="modalTitle">إضافة / تعديل بند</h2>
+
+      <div class="grid">
+        <label>المصدر
+          <select id="source">
+            <option value="تسهيل قائم">تسهيل قائم</option>
+            <option value="استعلام">استعلام</option>
+          </select>
+        </label>
+        <label>اسم البنك <input id="bank" required /></label>
+        <label>رقم الدعم الفني <input id="supportPhone" /></label>
+        <label>نوع العملية <input id="operation" /></label>
+        <label>نوع التسهيل <input id="facility" /></label>
+        <label>المبلغ / الحد <input id="amount" type="number" min="0" /></label>
+        <label>القسط الشهري <input id="installment" type="number" min="0" placeholder="اتركه فارغًا لو مش موجود" /></label>
+        <label>عدد الأقساط <input id="installmentsCount" type="number" min="0" /></label>
+        <label>التاريخ <input id="date" type="date" /></label>
+        <label>الحالة <input id="status" /></label>
+      </div>
+
+      <label>ملاحظات
+        <textarea id="notes" rows="3"></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button type="submit" class="primary">حفظ</button>
+        <button type="button" id="closeBtn">إلغاء</button>
+        <button type="button" id="deleteBtn" class="danger">حذف</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
